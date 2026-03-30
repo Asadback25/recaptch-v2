@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+{#    <script src="https://www.google.com/recaptcha/enterprise.js?render=6Le3RJwsAAAAAH8o-PManbG9llQipFugpQN8OIpH"></script>#}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro'yxatdan o'tish | reCAPTCHA v2</title>
+    <style>
+        /* Asosiy dizayn */
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .auth-card {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-card h2 {
+            text-align: center;
+            color: #1c1e21;
+            margin-bottom: 1.5rem;
+            font-size: 24px;
+        }
+
+        /* Form elementlari */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #4b4f56;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dddfe2;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #1877f2;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.2);
+        }
+
+        /* reCAPTCHA markazlash */
+        .captcha-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        /* Tugma */
+        .btn-primary {
+            width: 100%;
+            background-color: #1877f2;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: #166fe5;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            border-top: 1px solid #dadde1;
+            padding-top: 1rem;
+        }
+
+        .auth-footer a {
+            color: #1877f2;
+            text-decoration: none;
+        }
+
+        .errorlist {
+            color: #d93025;
+            font-size: 13px;
+            margin: 5px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="auth-card">
+    <h2>Hisob yaratish</h2>
+    <form method="post">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+
+                {% if field.name == 'captcha' %}
+                    <div class="captcha-container">
+                        {{ field }}
+                    </div>
+                {% else %}
+                    {{ field }}
+                {% endif %}
+
+                {% if field.errors %}
+                    <ul class="errorlist">
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn-primary">Ro'yxatdan o'tish</button>
+    </form>
+
+    <div class="auth-footer">
+        Akkauntingiz bormi? <a href="{% url 'login' %}">Kirish</a>
+    </div>
+</div>
+
+</body>
+</html>

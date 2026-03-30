@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Bosh sahifa</title>
+    <style>
+        body { background-color: #f8f9fa; font-family: sans-serif; display: flex; justify-content: center; padding-top: 50px; }
+        .welcome-card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center; width: 400px; }
+        .user-avatar { width: 80px; height: 80px; background: #e1e4e8; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 32px; color: #586069; }
+        .btn-logout { display: inline-block; margin-top: 20px; color: #d73a49; text-decoration: none; font-weight: 600; border: 1px solid #d73a49; padding: 8px 20px; border-radius: 5px; transition: 0.3s; }
+        .btn-logout:hover { background: #d73a49; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="welcome-card">
+    {% if user.is_authenticated %}
+        <div class="user-avatar">{{ user.username|first|upper }}</div>
+        <h2>Xush kelibsiz, {{ user.username }}!</h2>
+        <p style="color: #666;">Siz muvaffaqiyatli tizimga kirdingiz.</p>
+
+        <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+            <button type="submit" class="btn-logout">Chiqish</button>
+        </form>
+
+    {% else %}
+        <h2>Xush kelibsiz!</h2>
+        <p>Iltimos, davom etish uchun tizimga kiring.</p>
+        <a href="{% url 'login' %}" style="color: #0366d6;">Kirish</a> yoki
+        <a href="{% url 'register' %}" style="color: #0366d6;">Ro'yxatdan o'tish</a>
+    {% endif %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+{#\  <script src="https://www.google.com/recaptcha/enterprise.js?render=6Le3RJwsAAAAAH8o-PManbG9llQipFugpQN8OIpH"></script>#}
+  <!-- Your code -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tizimga kirish</title>
+    <style>
+        /* Yuqoridagi CSS bilan bir xil, faqat tugma rangi o'zgarishi mumkin */
+        body { background-color: #f0f2f5; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .auth-card { background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); width: 360px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        .captcha-container { margin: 15px 0; display: flex; justify-content: center; }
+        .btn-login { width: 100%; background: #42b72a; color: white; padding: 10px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .auth-footer { text-align: center; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="auth-card">
+    <h2 style="text-align: center;">Tizimga kirish</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {% if field.name == 'captcha' %}
+                    <div class="captcha-container">{{ field }}</div>
+                {% else %}
+                    {{ field }}
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn-login">Kirish</button>
+    </form>
+    <div class="auth-footer">
+        Profilingiz yo'qmi? <a href="{% url 'register' %}">Ro'yxatdan o'tish</a>
+    </div>
+</div>
+
+</body>
+</html>
