@@ -1,0 +1,11 @@
+[project]
+name = "recaptcha-v2"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=6.0.3",
+    "django-recaptcha>=4.1.0",
+    "dotenv>=0.9.9",
+]
